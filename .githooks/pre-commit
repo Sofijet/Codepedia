@@ -1,0 +1,3 @@
+#!/bin/sh
+git log --pretty=format:'%ad - %s' --date=short > historique_projet.txt
+git add .
