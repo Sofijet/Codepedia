@@ -3512,7 +3512,7 @@ const PYTHON_BUILTINS_CATEGORIES = [
             {
                 name: "range()",
                 type: "Générateur d'entiers",
-                syntax: "range([début], stop, [step])",
+                syntax: "range([start], stop, [step])",
                 desc: "Génère une séquence arithmétique immuable de nombres entiers. Idéal pour les boucles `for`.",
                 example: "print(list(range(5)))        # De 0 à 4\nprint(list(range(2, 10, 2)))  # De 2 à 8 par pas de 2",
                 output: "[0, 1, 2, 3, 4]\n[2, 4, 6, 8]",
