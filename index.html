@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePedia</title>
+    <link rel="icon" href="assets/icon/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Devicon pour les logos des langages de programmation -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+</head>
+<body>
+    <header>
+        <h1>CodePedia : L'encyclopédie du code</h1>
+        
+        <!-- Notre nouvelle barre de catégories -->
+        <nav>
+            <!-- Bouton hamburger (visible uniquement sur mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="pages/html.html">HTML</a></li>
+                <li><a href="#">CSS</a></li>
+                <li><a href="#">JavaScript</a></li>
+                <li><a href="#">Python</a></li>
+                <li><a href="#">Exercice</a></li>
+                <li><a href="#">Forum</a></li>
+                <li><a href="#">Modèle</a></li>
+                <li class="search-section">
+                    <input type="text" placeholder="Rechercher">
+                    <button aria-label="Chercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </li>
+                <li class="nav-login">
+                    <a href="#" class="btn-login">
+                        <!-- Icône personne -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Connexion
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Langages de programmation -->
+        <section class="languages-grid">
+            <a href="pages/html.html" class="lang-box html">
+                <i class="devicon-html5-plain colored"></i>
+                <span>HTML</span>
+            </a>
+            <a href="pages/css.html" class="lang-box css">
+                <i class="devicon-css3-plain colored"></i>
+                <span>CSS</span>
+            </a>
+            <a href="pages/js.html" class="lang-box js">
+                <i class="devicon-javascript-plain colored"></i>
+                <span>JavaScript</span>
+            </a>
+            <a href="pages/python.html" class="lang-box python">
+                <i class="devicon-python-plain colored"></i>
+                <span>Python</span>
+            </a>
+            <a href="pages/react.html" class="lang-box react construction">
+                <i class="devicon-react-original colored"></i>
+                <span>React</span>
+            </a>
+            <a href="pages/java.html" class="lang-box java construction">
+                <i class="devicon-java-plain colored"></i>
+                <span>Java</span>
+            </a>
+        </section>
+        <h2>Exercice</h2>        
+        <section class="en_construction"> </section>
+        <h2>Forum</h2>        
+        <section class="en_construction"> </section>
+        <h2>Top modèle</h2>        
+        <section class="en_construction"> </section>
+    </main>
+
+    <footer>
+        <p>Créé pour apprendre la programmation - 2026</p>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePedia - HTML</title>
+    <link rel="icon" href="../assets/icon/logo.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Devicon pour les logos des langages de programmation -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+</head>
+<body>
+    <header>
+        <h1>CodePedia : L'encyclopédie du code</h1>
+        
+        <!-- Notre nouvelle barre de catégories -->
+        <nav>
+            <!-- Bouton hamburger (visible uniquement sur mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="html.html">HTML</a></li>
+                <li><a href="css.html">CSS</a></li>
+                <li><a href="js.html">JavaScript</a></li>
+                <li><a href="python.html">Python</a></li>
+                <li><a href="#">Exercice</a></li>
+                <li><a href="#">Forum</a></li>
+                <li><a href="#">Modèle</a></li>
+                <li class="search-section">
+                    <input type="text" placeholder="Rechercher">
+                    <button aria-label="Chercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </li>
+                <li class="nav-login">
+                    <a href="#" class="btn-login">
+                        <!-- Icône personne -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Connexion
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="course-page-main">
+        <div class="course-wrapper">
+            <!-- 1. Barre latérale gauche : Menu déroulant de toutes les balises HTML5 -->
+            <aside class="tags-sidebar" aria-label="Index des balises HTML5">
+                <div class="sidebar-header">
+                    <div class="sidebar-title-group">
+                        <span class="sidebar-icon" id="sidebar-icon">📚</span>
+                        <h3 id="sidebar-title">Balises HTML5</h3>
+                    </div>
+                    <span class="tag-counter" id="tag-counter">Chargement...</span>
+                </div>
+
+                <!-- Menu déroulant principal -->
+                <div class="sidebar-dropdown-wrapper">
+                    <label for="quick-tag-select" class="dropdown-label">⚡ Menu déroulant des catégories :</label>
+                    <div class="custom-select-container">
+                        <select id="quick-tag-select" class="tag-select-dropdown" aria-label="Choisir une catégorie">
+                            <option value="bal" selected>Balise</option>
+                            <option value="att">Attribut</option>
+                            <option value="elt">Élément html</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recherche rapide en direct -->
+                <div class="sidebar-search">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="tag-search" placeholder="Filtrer une balise (ex: video, p)..." aria-label="Filtrer une balise">
+                    <button type="button" class="search-clear-btn" id="search-clear" aria-label="Effacer">✕</button>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button type="button" id="btn-expand-all" class="sidebar-btn">▼ Déplier tout</button>
+                    <button type="button" id="btn-collapse-all" class="sidebar-btn">▲ Replier tout</button>
+                </div>
+
+                <!-- Conteneur des menus déroulants par catégorie (<details> / <summary>) -->
+                <div class="categories-accordion" id="categories-container">
+                    <!-- Généré dynamiquement par js/html-course.js -->
+                </div>
+            </aside>
+
+            <!-- 2. Zone de cours informative à droite (PC) -->
+            <article class="course-content-area" id="course-main" >
+                <!-- Fiche interactive détaillée de la balise cliquée -->
+                <section class="tag-inspector-card" id="tag-inspector" hidden>
+                    <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                    
+                    <!-- 1. En-tête : Badges & Métadonnées rapides -->
+                    <div class="inspector-badge-row">
+                        <span class="tag-badge" id="inspector-name"></span>
+                        <span class="type-badge" id="inspector-type"></span>
+                        <span class="category-badge" id="inspector-cat"></span>
+                        <span class="meta-pill pill-status" id="inspector-status" style="display:none;"></span>
+                        <span class="meta-pill pill-void" id="inspector-void" style="display:none;"></span>
+                        <span class="meta-pill pill-display" id="inspector-display" style="display:none;"></span>
+                        <span class="meta-pill pill-version" id="inspector-version" style="display:none;"></span>
+                    </div>
+
+                    <h2 id="inspector-title" class="inspector-title"></h2>
+                    <p id="inspector-desc" class="inspector-description"></p>
+
+                    <!-- 2. Compatibilité navigateurs (Baseline) -->
+                    <div class="baseline-compatibility-box" id="inspector-compatibility-box">
+                        <div class="baseline-header">
+                            <svg class="baseline-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 11l5-5 5 5"></path>
+                                <path d="M7 13l5 5 5-5"></path>
+                            </svg>
+                            <span class="baseline-title">Baseline</span>
+                            <span class="baseline-status status-available" id="inspector-baseline-status">LARGE DISPONIBILITÉ</span>
+                            <span class="baseline-asterisk">*</span>
+                        </div>
+
+                        <div class="baseline-browsers">
+                            <div class="browser-group" title="Google Chrome">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-chrome-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-chrome">1.0+</span>
+                            </div>
+
+                            <div class="browser-group" title="Microsoft Edge">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-edge-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-edge">12.0+</span>
+                            </div>
+
+                            <div class="browser-group" title="Mozilla Firefox">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-firefox-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-firefox">1.0+</span>
+                            </div>
+
+                            <div class="browser-group" title="Apple Safari">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-safari-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-safari">1.0+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Décomposition de la Syntaxe & Anatomie -->
+                    <div class="inspector-card-section" id="inspector-syntax-card" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">🧩</span>
+                            <span class="section-title">Syntaxe & Anatomie de la balise</span>
+                        </div>
+                        <div class="syntax-display-box">
+                            <code id="inspector-syntax-code"></code>
+                        </div>
+                        <div class="structure-breakdown-row" id="inspector-structure-list"></div>
+                    </div>
+
+                    <!-- 4. Éditeur Interactif (Playground avec onglets HTML / CSS / JS) -->
+                    <div class="code-box">
+                        <div class="code-box-header">
+                            <div class="window-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="code-lang">EXEMPLE DE CODE</span>
+                            <button type="button" class="btn-copy" id="btn-copy-code" title="Copier le code">📋 Copier</button>
+                        </div>
+                        <div class="tabs-container">
+                            <div class="tabs-header">
+                                <button class="tab-button html active" data-target="tab-html">HTML</button>
+                                <button class="tab-button css" data-target="tab-css">CSS</button>
+                                <button class="tab-button js" data-target="tab-js">JavaScript</button>
+                            </div>
+
+                            <div class="tabs-content">
+                                <div id="tab-html" class="tab-pane active">
+                                    <pre><code id="inspector-example"></code></pre>
+                                </div>
+                                <div id="tab-css" class="tab-pane">
+                                    <pre><code id="inspector-example-css"></code></pre>
+                                </div>
+                                <div id="tab-js" class="tab-pane">
+                                    <pre><code id="inspector-example-js"></code></pre>
+                                </div>
+                            </div>
+                        </div>   
+                    </div>
+
+                    <!-- 5. Aperçu visuel en direct -->
+                    <div class="live-preview-box" id="inspector-preview-wrapper">
+                        <div class="preview-header">
+                            <span class="preview-icon">👁️</span>
+                            <span class="preview-title">Aperçu du rendu visuel interactif</span>
+                        </div>
+                        <div class="preview-content" id="inspector-preview-content"></div>
+                    </div>
+
+                    <!-- 6. Tableau / Liste des Attributs -->
+                    <div class="inspector-card-section" id="inspector-attributes-card">
+                        <div class="card-section-header">
+                            <span class="section-icon">⚙️</span>
+                            <span class="section-title">Attributs & Paramètres</span>
+                        </div>
+                        <div id="inspector-attributes-content">
+                            <!-- Tableau généré dynamiquement si attributs détaillés, ou badge si format court -->
+                            <div class="inspector-meta" id="inspector-attributes-legacy">
+                                <span class="meta-label">Attributs :</span>
+                                <code id="inspector-attributes" class="meta-value"></code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Événements JavaScript courants -->
+                    <div class="inspector-card-section" id="inspector-events-card" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">⚡</span>
+                            <span class="section-title">Événements JavaScript courants</span>
+                        </div>
+                        <div class="events-badge-container" id="inspector-events-list"></div>
+                    </div>
+
+                    <!-- 8. Grille de Bonnes pratiques : Usage, Accessibilité, SEO, Pièges -->
+                    <div class="advice-grid" id="inspector-advice-grid" style="display:none;">
+                        <div class="advice-card advice-usage" id="card-usage" style="display:none;">
+                            <div class="advice-header">💡 Bonnes pratiques d'utilisation</div>
+                            <ul id="list-usage"></ul>
+                        </div>
+                        <div class="advice-card advice-a11y" id="card-a11y" style="display:none;">
+                            <div class="advice-header">♿ Accessibilité (A11y)</div>
+                            <div id="content-a11y"></div>
+                        </div>
+                        <div class="advice-card advice-perf" id="card-perf" style="display:none;">
+                            <div class="advice-header">🚀 Performance & SEO</div>
+                            <ul id="list-perf"></ul>
+                        </div>
+                        <div class="advice-card advice-mistakes" id="card-mistakes" style="display:none;">
+                            <div class="advice-header">⚠️ Erreurs courantes à éviter</div>
+                            <ul id="list-mistakes"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 9. Pied de fiche : Balises associées & Références officielles -->
+                    <div class="inspector-footer-bar" id="inspector-footer-bar" style="display:none;">
+                        <div class="footer-block" id="block-related" style="display:none;">
+                            <span class="footer-label">🔗 Balises associées :</span>
+                            <div class="related-chips-list" id="list-related-tags"></div>
+                        </div>
+                        <div class="footer-block" id="block-references" style="display:none;">
+                            <span class="footer-label">📚 Documentation officielle :</span>
+                            <div class="reference-links-list" id="list-references"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Partie cours informatif -->
+                <section class="course-text-section">
+                    <div class="course-header-banner">
+                        <span class="course-badge">🚀 Guide Officiel HTML5</span>
+                        <h2>Introduction & Fondamentaux du HTML5</h2>
+                        <p class="course-subtitle">
+                            Découvrez le fonctionnement du langage standard du Web, sa syntaxe sémantique et la structure d'une page moderne.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>1. Qu'est-ce que le HTML5 ?</h3>
+                        <p>
+                            <strong>HTML</strong> signifie <em>HyperText Markup Language</em> (Langage de balisage d'hypertexte). La version <strong>HTML5</strong> est la norme universelle régissant l'architecture de chaque page sur Internet.
+                        </p>
+                        <p>
+                            Contrairement à un langage de programmation algorithmique (comme JavaScript ou Python), le HTML ne calcule rien : il <strong>structure et donne du sens</strong> aux éléments (textes, images, formulaires, multimédias).
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>2. Anatomie minimale d'un document HTML5</h3>
+                        <p>
+                            Tout document web débute par un squelette standardisé que les navigateurs analysent de haut en bas :
+                        </p>
+                        <div class="code-box">
+                            <div class="code-box-header">
+                                <div class="window-dots">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <span class="code-lang">Structure de base</span>
+                            </div>
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mon premier site web&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bienvenue sur mon site !&lt;/h1&gt;
+    &lt;p&gt;Ceci est un paragraphe de texte.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>3. Balises paires vs Balises orphelines</h3>
+                        <div class="cards-grid-2">
+                            <div class="info-subcard paired-card">
+                                <h4>🔹 Balises paires (avec fermeture)</h4>
+                                <p>Elles encadrent un contenu textuel ou d'autres balises :</p>
+                                <ul>
+                                    <li><code>&lt;p&gt;Texte&lt;/p&gt;</code></li>
+                                    <li><code>&lt;a href="..."&gt;Lien&lt;/a&gt;</code></li>
+                                    <li><code>&lt;h1&gt;Titre&lt;/h1&gt;</code></li>
+                                    <li><code>&lt;button&gt;Cliquer&lt;/button&gt;</code></li>
+                                </ul>
+                            </div>
+                            <div class="info-subcard void-card">
+                                <h4>🔸 Balises orphelines (auto-fermantes)</h4>
+                                <p>Elles n'ont pas de balise de fermeture car elles injectent une ressource autonome :</p>
+                                <ul>
+                                    <li><code>&lt;img src="..." alt="..."&gt;</code></li>
+                                    <li><code>&lt;input type="text"&gt;</code></li>
+                                    <li><code>&lt;br&gt;</code> (saut de ligne)</li>
+                                    <li><code>&lt;hr&gt;</code> (séparateur horizontal)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>4. La révolution sémantique d'HTML5</h3>
+                        <p>
+                            L'un des plus grands atouts d'HTML5 est sa <strong>richesse sémantique</strong>. Utiliser la bonne balise au bon endroit améliore le référencement naturel (SEO Google) et rend le site accessible aux personnes en situation de handicap (lecteurs d'écran) :
+                        </p>
+                        <div class="semantic-table-wrapper">
+                            <table class="semantic-guide-table">
+                                <thead>
+                                    <tr>
+                                        <th>Balise moderne</th>
+                                        <th>Rôle sémantique</th>
+                                        <th>Équivalent déconseillé</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>&lt;header&gt;</code></td>
+                                        <td>En-tête de site ou de section</td>
+                                        <td><span class="bad-practice">&lt;div class="header"&gt;</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;nav&gt;</code></td>
+                                        <td>Barre ou menu de navigation</td>
+                                        <td><span class="bad-practice">&lt;div class="menu"&gt;</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;main&gt;</code></td>
+                                        <td>Contenu principal exclusif</td>
+                                        <td><span class="bad-practice">&lt;div id="content"&gt;</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;article&gt;</code></td>
+                                        <td>Sujet autonome distribuable</td>
+                                        <td><span class="bad-practice">&lt;div class="post"&gt;</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;section&gt;</code></td>
+                                        <td>Subdivision thématique avec titre</td>
+                                        <td><span class="bad-practice">&lt;div class="section"&gt;</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;aside&gt;</code></td>
+                                        <td>Contenu périphérique / barre latérale</td>
+                                        <td><span class="bad-practice">&lt;div class="sidebar"&gt;</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;footer&gt;</code></td>
+                                        <td>Pied de page (droits, contacts)</td>
+                                        <td><span class="bad-practice">&lt;div class="footer"&gt;</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>Créé pour apprendre la programmation - 2026</p>
+    </footer>
+
+    <!-- Scripts nécessaires : data.js d'abord, puis html-course.js, puis main.js -->
+    <script src="../js/data.js"></script>
+    <script src="../js/html-course.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

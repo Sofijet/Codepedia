@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePedia - JavaScript</title>
+    <link rel="icon" href="../assets/icon/logo.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Devicon pour les logos des langages de programmation -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+</head>
+<body>
+    <header>
+        <h1>CodePedia : L'encyclopédie du code</h1>
+        
+        <!-- Notre nouvelle barre de catégories -->
+        <nav>
+            <!-- Bouton hamburger (visible uniquement sur mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="html.html">HTML</a></li>
+                <li><a href="css.html">CSS</a></li>
+                <li><a href="js.html" class="active">JavaScript</a></li>
+                <li><a href="python.html">Python</a></li>
+                <li><a href="#">Exercice</a></li>
+                <li><a href="#">Forum</a></li>
+                <li><a href="#">Modèle</a></li>
+                <li class="search-section">
+                    <input type="text" placeholder="Rechercher">
+                    <button aria-label="Chercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </li>
+                <li class="nav-login">
+                    <a href="#" class="btn-login">
+                        <!-- Icône personne -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Connexion
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="course-page-main">
+        <div class="course-wrapper">
+            <!-- 1. Barre latérale gauche : Menu déroulant du lexique JavaScript -->
+            <aside class="tags-sidebar" aria-label="Index des éléments JavaScript">
+                <div class="sidebar-header">
+                    <div class="sidebar-title-group">
+                        <span class="sidebar-icon">🟨</span>
+                        <h3>Lexique JavaScript</h3>
+                    </div>
+                    <span class="tag-counter" id="tag-counter">Chargement...</span>
+                </div>
+
+                <!-- Menu déroulant principal -->
+                <div class="sidebar-dropdown-wrapper">
+                    <label for="quick-tag-select" class="dropdown-label">⚡ Menu déroulant des catégories :</label>
+                    <div class="custom-select-container">
+                        <select id="quick-tag-select" class="tag-select-dropdown" aria-label="Choisir une catégorie">
+                            <option value="keyword" selected>Mots-clés</option>
+                            <option value="method">Méthodes (Array, String...)</option>
+                            <option value="dom">Manipulation du DOM</option>
+                            <option value="event">Événements</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recherche rapide en direct -->
+                <div class="sidebar-search">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="tag-search" placeholder="Filtrer (ex: const, map, click)..." aria-label="Filtrer un élément">
+                    <button type="button" class="search-clear-btn" id="search-clear" aria-label="Effacer">✕</button>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button type="button" id="btn-expand-all" class="sidebar-btn">▼ Déplier tout</button>
+                    <button type="button" id="btn-collapse-all" class="sidebar-btn">▲ Replier tout</button>
+                </div>
+
+                <!-- Conteneur des menus déroulants par catégorie -->
+                <div class="categories-accordion" id="categories-container">
+                    <!-- Généré dynamiquement par js/js-course.js -->
+                </div>
+            </aside>
+
+            <!-- 2. Zone de cours informative à droite (PC) -->
+            <article class="course-content-area" id="course-main" >
+                <!-- Fiche interactive détaillée de l'élément cliqué -->
+                <section class="tag-inspector-card" id="tag-inspector" hidden>
+                    <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                    <div class="inspector-badge-row">
+                        <span class="tag-badge" id="inspector-name">addEventListener()</span>
+                        <span class="type-badge" id="inspector-type">Méthode DOM</span>
+                        <span class="category-badge" id="inspector-cat">Événements</span>
+                    </div>
+
+                    <h2 id="inspector-title" class="inspector-title">La méthode addEventListener()</h2>
+                    
+                    <p id="inspector-desc" class="inspector-description">
+                        Permet d'attacher une fonction à un événement spécifique (comme un clic, un survol ou une frappe clavier) sur un élément cible du DOM.
+                    </p>
+
+                    <!-- Bloc de code avec barre d'en-tête style IDE -->
+                    <div class="code-box">
+                        <div class="code-box-header">
+                            <div class="window-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="code-lang">JAVASCRIPT EXEMPLE</span>
+                            <button type="button" class="btn-copy" id="btn-copy-code" title="Copier le code">📋 Copier</button>
+                        </div>
+                        <pre><code id="inspector-example">const bouton = document.querySelector('#monBouton');
+
+bouton.addEventListener('click', function() {
+    alert('Le bouton a été cliqué !');
+});</code></pre>
+                    </div>
+
+                    <!-- Rendu visuel en direct interactif -->
+                    <div class="live-preview-box" id="inspector-preview-wrapper">
+                        <div class="preview-header">
+                            <span class="preview-icon">⚡</span>
+                            <span class="preview-title">Aperçu interactif</span>
+                        </div>
+                        <div class="preview-content" id="inspector-preview-content">
+                            <!-- Généré dynamiquement selon l'élément sélectionné -->
+                        </div>
+                    </div>
+
+                    <div class="inspector-meta">
+                        <span class="meta-label">Paramètres :</span>
+                        <code id="inspector-attributes" class="meta-value">type (ex: 'click'), listener (fonction callback)</code>
+                    </div>
+                </section>
+
+                <!-- Partie cours informatif -->
+                <section class="course-text-section">
+                    <div class="course-header-banner">
+                        <span class="course-badge">🚀 Guide Officiel JavaScript</span>
+                        <h2>Introduction & Fondamentaux du JavaScript</h2>
+                        <p class="course-subtitle">
+                            Donnez vie à vos pages web ! Découvrez le langage de programmation incontournable pour l'interactivité côté client.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>1. Qu'est-ce que JavaScript ?</h3>
+                        <p>
+                            <strong>JavaScript (JS)</strong> est un langage de programmation de haut niveau, souvent qualifié de langage de script. Si le HTML est le squelette de votre page et le CSS son apparence, le <strong>JavaScript représente ses muscles et son système nerveux</strong>.
+                        </p>
+                        <p>
+                            Il permet de créer du contenu mis à jour dynamiquement, de contrôler des éléments multimédias, d'animer des images, et bien plus encore. Il s'exécute directement dans le navigateur de l'utilisateur (côté client).
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>2. Variables et Constantes</h3>
+                        <p>
+                            Les variables permettent de stocker des informations (des "données") pour pouvoir les réutiliser ou les modifier plus tard dans votre code. En JavaScript moderne (ES6+), on utilise principalement deux mots-clés :
+                        </p>
+                        <div class="code-box">
+                            <div class="code-box-header">
+                                <div class="window-dots">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <span class="code-lang">Déclaration de variables</span>
+                            </div>
+                            <pre><code>// let : pour une variable qui va changer
+let score = 0;
+score = score + 10; // score vaut maintenant 10
+
+// const : pour une valeur qui ne changera jamais
+const prenom = "Alice";
+// prenom = "Bob"; // ❌ Provoquera une erreur</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>3. Fonctions et Logique</h3>
+                        <div class="cards-grid-2">
+                            <div class="info-subcard paired-card">
+                                <h4>🔹 Les Fonctions</h4>
+                                <p>Un bloc de code réutilisable conçu pour effectuer une tâche particulière :</p>
+                                <pre><code>function saluer(nom) {
+  return "Bonjour " + nom;
+}
+console.log(saluer("Marc"));</code></pre>
+                            </div>
+                            <div class="info-subcard void-card">
+                                <h4>🔸 Conditions (If / Else)</h4>
+                                <p>Permettent d'exécuter du code en fonction de conditions spécifiques :</p>
+                                <pre><code>if (age >= 18) {
+  console.log("Majeur");
+} else {
+  console.log("Mineur");
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>4. Interaction avec la page (Le DOM)</h3>
+                        <p>
+                            Le <strong>DOM</strong> (Document Object Model) est une interface de programmation qui représente la page HTML. JavaScript utilise le DOM pour lire ou modifier le HTML et le CSS en temps réel.
+                        </p>
+                        <div class="semantic-table-wrapper">
+                            <table class="semantic-guide-table">
+                                <thead>
+                                    <tr>
+                                        <th>Méthode JS</th>
+                                        <th>Action sur le DOM</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>document.querySelector()</code></td>
+                                        <td>Sélectionne le premier élément qui correspond au sélecteur CSS donné.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>element.textContent</code></td>
+                                        <td>Permet de lire ou modifier le texte contenu à l'intérieur d'un élément.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>element.style.color</code></td>
+                                        <td>Modifie le CSS d'un élément en direct (ex: change la couleur du texte).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>element.classList.add()</code></td>
+                                        <td>Ajoute une nouvelle classe CSS à l'élément ciblé.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>Créé pour apprendre la programmation - 2026</p>
+    </footer>
+
+    <!-- Scripts nécessaires : data.js d'abord, puis js-course.js, puis main.js -->
+    <script src="../js/data.js"></script>
+    <script src="../js/js-course.js"></script> <!-- Script dédié à la page JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

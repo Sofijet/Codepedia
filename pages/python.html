@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePedia - Python</title>
+    <link rel="icon" href="../assets/icon/logo.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Devicon pour les logos des langages de programmation -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+</head>
+<body>
+    <header>
+        <h1>CodePedia : L'encyclopédie du code</h1>
+        
+        <!-- Notre nouvelle barre de catégories -->
+        <nav>
+            <!-- Bouton hamburger (visible uniquement sur mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="html.html">HTML</a></li>
+                <li><a href="css.html">CSS</a></li>
+                <li><a href="js.html">JavaScript</a></li>
+                <li><a href="python.html" class="active">Python</a></li>
+                <li><a href="#">Exercice</a></li>
+                <li><a href="#">Forum</a></li>
+                <li><a href="#">Modèle</a></li>
+                <li class="search-section">
+                    <input type="text" placeholder="Rechercher">
+                    <button aria-label="Chercher">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </li>
+                <li class="nav-login">
+                    <a href="#" class="btn-login">
+                        <!-- Icône personne -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Connexion
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="course-page-main">
+        <div class="course-wrapper">
+            <!-- 1. Barre latérale gauche : Menu déroulant du lexique Python -->
+            <aside class="tags-sidebar" aria-label="Index des éléments Python">
+                <div class="sidebar-header">
+                    <div class="sidebar-title-group">
+                        <span class="sidebar-icon">🐍</span>
+                        <h3>Lexique Python</h3>
+                    </div>
+                    <span class="tag-counter" id="tag-counter">Chargement...</span>
+                </div>
+
+                <!-- Menu déroulant principal -->
+                <div class="sidebar-dropdown-wrapper">
+                    <label for="quick-tag-select" class="dropdown-label">⚡ Menu déroulant des catégories :</label>
+                    <div class="custom-select-container">
+                        <select id="quick-tag-select" class="tag-select-dropdown" aria-label="Choisir une catégorie">
+                            <option value="keyword" selected>Mots-clés</option>
+                            <option value="builtin">Fonctions natives</option>
+                            <option value="structure">Structures de données</option>
+                            <option value="module">Modules standards</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recherche rapide en direct -->
+                <div class="sidebar-search">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="tag-search" placeholder="Filtrer (ex: def, print, list)..." aria-label="Filtrer un élément">
+                    <button type="button" class="search-clear-btn" id="search-clear" aria-label="Effacer">✕</button>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button type="button" id="btn-expand-all" class="sidebar-btn">▼ Déplier tout</button>
+                    <button type="button" id="btn-collapse-all" class="sidebar-btn">▲ Replier tout</button>
+                </div>
+
+                <!-- Conteneur des menus déroulants par catégorie -->
+                <div class="categories-accordion" id="categories-container">
+                    <!-- Généré dynamiquement par js/python-course.js -->
+                </div>
+            </aside>
+
+            <!-- 2. Zone de cours informative à droite (PC) -->
+            <article class="course-content-area" id="course-main" >
+                <!-- Fiche interactive détaillée de l'élément cliqué -->
+                <section class="tag-inspector-card" id="tag-inspector" hidden>
+                    <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                    <div class="inspector-badge-row">
+                        <span class="tag-badge" id="inspector-name">print()</span>
+                        <span class="type-badge" id="inspector-type">Fonction native</span>
+                        <span class="category-badge" id="inspector-cat">Entrée / Sortie</span>
+                    </div>
+
+                    <h2 id="inspector-title" class="inspector-title">La fonction print()</h2>
+                    
+                    <p id="inspector-desc" class="inspector-description">
+                        Évalue chaque expression donnée et affiche le résultat dans la console standard. C'est l'outil de base pour interagir avec l'utilisateur ou déboguer son code.
+                    </p>
+
+                    <!-- Bloc de code avec barre d'en-tête style IDE -->
+                    <div class="code-box">
+                        <div class="code-box-header">
+                            <div class="window-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="code-lang">PYTHON EXEMPLE</span>
+                            <button type="button" class="btn-copy" id="btn-copy-code" title="Copier le code">📋 Copier</button>
+                        </div>
+                        <pre><code id="inspector-example">nom = "Alice"
+age = 25
+
+# Utilisation d'une f-string pour formater facilement le texte
+print(f"Bonjour, je m'appelle {nom} et j'ai {age} ans.")</code></pre>
+                    </div>
+
+                    <!-- Rendu visuel en direct interactif -->
+                    <div class="live-preview-box" id="inspector-preview-wrapper">
+                        <div class="preview-header">
+                            <span class="preview-icon">💻</span>
+                            <span class="preview-title">Aperçu de la console</span>
+                        </div>
+                        <div class="preview-content" id="inspector-preview-content" style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; font-family: monospace; border-radius: 4px;">
+                            Bonjour, je m'appelle Alice et j'ai 25 ans.
+                        </div>
+                    </div>
+
+                    <div class="inspector-meta">
+                        <span class="meta-label">Paramètres optionnels utiles :</span>
+                        <code id="inspector-attributes" class="meta-value">sep=' ' (séparateur), end='\n' (fin de ligne)</code>
+                    </div>
+                </section>
+
+                <!-- Partie cours informatif -->
+                <section class="course-text-section">
+                    <div class="course-header-banner">
+                        <span class="course-badge">🐍 Guide Officiel Python</span>
+                        <h2>Introduction & Fondamentaux de Python</h2>
+                        <p class="course-subtitle">
+                            Découvrez le langage le plus polyvalent, réputé pour sa syntaxe claire et très prisé dans l'Intelligence Artificielle, la Data et le Web.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>1. Qu'est-ce que Python ?</h3>
+                        <p>
+                            Créé en 1991 par Guido van Rossum, <strong>Python</strong> est un langage de programmation interprété, multi-paradigmes et orienté objet. 
+                        </p>
+                        <p>
+                            Son immense popularité repose sur un principe clé : la <strong>lisibilité du code</strong>. Contrairement à beaucoup de langages, Python n'utilise pas de points-virgules pour terminer ses lignes, ni d'accolades pour ses blocs de code.
+                        </p>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>2. Syntaxe et Indentation</h3>
+                        <p>
+                            En Python, l'<strong>indentation (les espaces en début de ligne) est obligatoire</strong>. Elle remplace les accolades <code>{}</code> pour définir à quel bloc (fonction, boucle, condition) appartient une ligne de code.
+                        </p>
+                        <div class="code-box">
+                            <div class="code-box-header">
+                                <div class="window-dots">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <span class="code-lang">Exemple d'indentation</span>
+                            </div>
+                            <pre><code>if meteo == "soleil":
+    print("Je vais me promener")  # Cette ligne est indentée, elle appartient au "if"
+else:
+    print("Je reste lire un livre")</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>3. Variables et Typage Dynamique</h3>
+                        <div class="cards-grid-2">
+                            <div class="info-subcard paired-card">
+                                <h4>🔹 Déclaration simplifiée</h4>
+                                <p>Pas besoin de mots-clés (comme let, const, ou int) pour déclarer une variable. Python devine le type de donnée tout seul :</p>
+                                <ul>
+                                    <li><code>age = 30</code> (Entier / int)</li>
+                                    <li><code>prix = 19.99</code> (Décimal / float)</li>
+                                    <li><code>nom = "CodePedia"</code> (Chaîne / str)</li>
+                                    <li><code>est_actif = True</code> (Booléen / bool)</li>
+                                </ul>
+                            </div>
+                            <div class="info-subcard void-card">
+                                <h4>🔸 Les fonctions</h4>
+                                <p>Elles se définissent avec le mot-clé <code>def</code> :</p>
+                                <pre><code>def saluer(prenom):
+    return f"Salut {prenom} !"
+
+message = saluer("Léo")
+print(message)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <h3>4. Les structures de données principales</h3>
+                        <p>
+                            Python propose nativement des structures très puissantes pour stocker des collections de données :
+                        </p>
+                        <div class="semantic-table-wrapper">
+                            <table class="semantic-guide-table">
+                                <thead>
+                                    <tr>
+                                        <th>Structure</th>
+                                        <th>Syntaxe & Exemple</th>
+                                        <th>Caractéristiques</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Liste</strong> (List)</td>
+                                        <td><code>fruits = ["pomme", "banane"]</code></td>
+                                        <td>Ordonnée et modifiable (mutable). Permet les doublons.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dictionnaire</strong> (Dict)</td>
+                                        <td><code>user = {"nom": "Doe", "age": 25}</code></td>
+                                        <td>Paires Clé:Valeur. Non ordonné, accès très rapide via la clé.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tuple</strong> (Tuple)</td>
+                                        <td><code>coordonnees = (10.5, 20.2)</code></td>
+                                        <td>Ordonné mais <strong>non modifiable</strong> (immutable).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Ensemble</strong> (Set)</td>
+                                        <td><code>ids = {101, 102, 103}</code></td>
+                                        <td>Non ordonné. <strong>Aucun doublon autorisé</strong>.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>Créé pour apprendre la programmation - 2026</p>
+    </footer>
+
+    <!-- Scripts nécessaires : data.js d'abord, puis python-course.js, puis main.js -->
+    <script src="../js/data.js"></script>
+    <script src="../js/python-course.js"></script> <!-- Script dédié à la page Python -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

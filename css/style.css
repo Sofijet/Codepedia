@@ -1,0 +1,1956 @@
+/* =========================================
+   CORRECTION : APERÇU DES BALISES STRUCTURELLES
+   ========================================= */
+
+/* Neutralise les marges et fonds par défaut si un <html> ou <body> est injecté dans l'aperçu */
+ html,
+ body {
+    display: block;
+    margin: 0 !important;     /* Retire la fameuse marge blanche par défaut */
+    padding: 0 !important;
+    background-color: transparent !important; /* Rend le fond transparent pour garder votre thème */
+    min-height: auto;
+    width: 100%;
+}
+/* ==========================================================================
+   1. STYLES GLOBAUX
+   ========================================================================== */
+body {
+    background-color: #2c3e50;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Prend au minimum toute la hauteur de l'écran */
+    font-family: Arial, sans-serif;
+}
+
+main {
+    background-color: #2c3e50;
+    color: white;
+    justify-content: center; /* Centre la navigation */
+    flex: 1; /* Pousse le footer vers le bas en prenant tout l'espace disponible */
+}
+h2 {
+    margin-left: 10px;
+}
+
+/* ==========================================================================
+   2. EN-TÊTE ET NAVIGATION (Header & Nav)
+   ========================================================================== */
+header {
+    background-color: #1a252f; /* Fond foncé */
+    color: #42b983; /* Texte vert */
+    text-align: center; /* Centre le texte */
+    padding-top: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Ombre légère sous l'en-tête */
+}
+
+/* Barre de navigation */
+nav ul {
+    list-style-type: none; /* Retire les puces de liste */
+    margin: 0;
+    padding: 0;
+    display: flex;         /* Aligne les éléments côte à côte */
+    justify-content: center; /* Centre la navigation */
+    background-color: #6e7e8d; /* Fond de la barre */
+}
+
+/* Liens de navigation */
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none; /* Retire le soulignement */
+    padding: 15px 20px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s; /* Animation douce au survol */
+}
+
+/* Au survol des liens de navigation */
+nav a:hover {
+    background-color: #34495e;
+    color: #42b983;
+}
+
+/* Bouton Hamburger (caché sur desktop, visible sur mobile) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between; /* Permet un calcul précis des positions */
+    width: 30px;
+    height: 30px; /* Bouton carré pour une symétrie parfaite */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 10px 16px;
+}
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+/* Animation de la croix : les barres 1 et 3 se rejoignent exactement au centre */
+/* Centre du bouton : 15px. Barre 1 à 1.5px → delta = 13.5px. Barre 3 à 28.5px → delta = -13.5px */
+.hamburger.open span:nth-child(1) { transform: translateY(13.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-13.5px) rotate(-45deg); }
+
+/* ==========================================================================
+   3. SECTION DE RECHERCHE ET BOUTON CONNEXION
+   ========================================================================== */
+.search-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20px; /* Un peu d'espace avec les liens */
+}
+
+/* Conteneur du bouton connexion */
+.nav-login {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    margin-right: 12px;
+}
+
+/* Bouton connexion */
+.btn-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #42b983; /* Vert CodePedia */
+    color: #1a252f !important; /* Texte foncé sur fond vert */
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+.btn-login:hover {
+    background-color: #5ff5d0;
+    transform: scale(1.04);
+}
+
+.search-section button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #42b983;
+    border: none;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+    color: #1a252f; /* Couleur de l'icône SVG */
+    transition: background-color 0.2s;
+}
+.search-section button:hover {
+    background-color: #5ff5d0;
+}
+.search-section button svg {
+    display: block;
+}
+
+.search-section input {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* ==========================================================================
+   4. GRILLE DES LANGAGES ET BOÎTES (Lang-box)
+   ========================================================================== */
+.languages-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: wrap; /* Passe à la ligne si l'écran est trop petit */
+}
+
+/* Couleurs des bordures dégradées (Variables) pour chaque langage */
+.lang-box.html   { --c1: #E34F26; --c2: #F06529; --c3: #FF8A00; }
+.lang-box.css    { --c1: #1572B6; --c2: #33A9DC; --c3: #00ffff; }
+.lang-box.js     { --c1: #F7DF1E; --c2: #FFD700; --c3: #FFA500; }
+.lang-box.python { --c1: #3776AB; --c2: #FFD43B; --c3: #4B8BBE; }
+.lang-box.react  { --c1: #61DAFB; --c2: #00B4D8; --c3: #90E0EF; }
+.lang-box.java   { --c1: #f8981d; --c2: #5382a1; --c3: #e76f00; }
+
+/* Conteneur principal de chaque boîte de langage */
+.lang-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    padding: 20px;
+    width: 130px;
+    height: 130px;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.3s ease;
+    
+    border: 2px solid transparent;
+    background-image: 
+        linear-gradient(#1a252f, #1a252f),
+        linear-gradient(45deg, var(--c1), var(--c2), var(--c3), var(--c1));
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 300% 300%;
+    animation: gradientMove 3s ease infinite;
+    overflow: hidden; /* Empêche tout contenu de déborder de la boîte */
+}
+
+/* Motif de chantier rayé par dessus la boîte (Effet visuel) */
+.lang-box.construction::after {
+    content: "EN CONSTRUCTION";
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-size: 14px; /* Ajusté pour rentrer dans la boîte */
+    font-weight: bold;
+    -webkit-text-stroke: 0.3px black;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%; 
+    
+    /* Bandes diagonales orange et noir */
+    background: repeating-linear-gradient(
+        45deg,
+        #e67e22, #e67e22 15px,
+        #1a1d24 15px, #1a1d24 30px
+    );
+    opacity: 0.7; /* Transparence pour voir l'icône en dessous */
+    pointer-events: none; /* TRÈS IMPORTANT : permet de cliquer au travers sur le lien ! */
+}
+
+/* Lueur lumineuse animée (Glow) derrière la boîte */
+.lang-box::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: linear-gradient(45deg, var(--c1), var(--c2), var(--c3), var(--c1));
+    background-size: 300% 300%;
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0.5;
+    animation: gradientMoveGlow 3s ease infinite;
+    transition: opacity 0.3s ease;
+}
+
+/* Style de l'icône dans la boîte */
+.lang-box i {
+    font-size: 60px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+/* Style du texte dans la boîte */
+.lang-box span {
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Animations au survol de la boîte */
+.lang-box:hover {
+    transform: translateY(-8px);
+}
+.lang-box:hover::before {
+    opacity: 0.8; /* La lueur s'intensifie */
+}
+.lang-box:hover i {
+    transform: scale(1.1); /* L'icône grandit */
+}
+
+
+/* ==========================================================================
+   5. PAGE EN CONSTRUCTION
+   ========================================================================== */
+.en_construction {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    margin: 0px auto;
+    margin-bottom: 20px;
+    width: auto;
+    min-height: 100px;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+
+    /* Bandes diagonales orange et noir en fond */
+    background: repeating-linear-gradient(
+        45deg,
+        #e67e22, #e67e22 15px,
+        #1a1d24 15px, #1a1d24 30px
+    );
+}
+
+/* Grand texte "EN CONSTRUCTION" centré au milieu de la section */
+.en_construction::after {
+    content: "EN CONSTRUCTION";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.2); /* Filigrane semi-transparent */
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+
+/* ==========================================================================
+   6. PIED DE PAGE (Footer)
+   ========================================================================== */
+footer {
+    background-color: #1a252f;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+
+/* ==========================================================================
+   7. ANIMATIONS GLOBALES (Keyframes)
+   ========================================================================== */
+@keyframes gradientMove {
+    0%   { background-position: center, 0% 50%; }
+    50%  { background-position: center, 100% 50%; }
+    100% { background-position: center, 0% 50%; }
+}
+
+@keyframes gradientMoveGlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* ==========================================================================
+   8. RESPONSIVE (Tablette ≤ 900px et Mobile ≤ 600px)
+   ========================================================================== */
+
+/* --- Tablette --- */
+@media (max-width: 900px) {
+    .languages-grid {
+        gap: 20px;
+        padding: 30px;
+    }
+
+    .lang-box {
+        width: 110px;
+        height: 110px;
+    }
+    .lang-box i {
+        font-size: 48px;
+    }
+}
+
+/* --- Mobile --- */
+@media (max-width: 650px) {
+
+    /* Titre de l'en-tête adapté */
+    header h1 {
+        font-size: 1.2rem;
+        padding: 0 10px;
+    }
+
+    /* Navigation : passage en menu vertical déroulant */
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+    }
+
+    /* Bouton hamburger : affiché */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Liste des liens : cachée par défaut, visible quand .open */
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #2c3e50;
+    }
+    nav ul.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 12px 20px;
+        border-bottom: 1px solid #3a4f63;
+    }
+
+    /* Zone de recherche : passe en colonne */
+    .search-section {
+        flex-direction: row;  /* Input et bouton restent côte à côte */
+        align-items: center;
+        margin: 10px 16px;
+        gap: 8px;
+    }
+    .search-section input {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px; /* Empêche le zoom automatique sur iOS */
+    }
+    .search-section button {
+        width: 32px;    /* Garde la taille fixe du bouton loupe */
+        height: 32px;
+        padding: 0;
+        margin-left: 0;
+        font-size: inherit;
+        flex-shrink: 0; /* Empêche le bouton de se rétrécir */
+    }
+
+    /* Grille des boîtes de langages : plus petites et serrées */
+    .languages-grid {
+        gap: 16px;
+        padding: 20px 10px;
+    }
+    .lang-box {
+        width: 90px;
+        height: 90px;
+        padding: 12px;
+    }
+    .lang-box i {
+        font-size: 40px;
+        margin-bottom: 8px;
+    }
+    .lang-box span {
+        font-size: 12px;
+    }
+
+    /* Section en construction : prend toute la largeur */
+    .en_construction {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 20px 0;
+        padding: 30px 10px;
+    }
+    .en_construction::after {
+        font-size: 24px;
+    }
+
+    /* Footer */
+    footer {
+        font-size: 14px;
+        padding: 15px 10px;
+    }
+}
+
+
+/* ==========================================================================
+   9. COURS HTML & MENU DÉROULANT DES BALISES (Design Avancé)
+   ========================================================================== */
+
+/* Indicateur du lien actif dans la barre de navigation */
+nav a.active-nav {
+    color: #42b983;
+    border-bottom: 3px solid #42b983;
+    background-color: rgba(66, 185, 131, 0.1);
+}
+
+.course-page-main {
+    background-color: #17222d;
+    width: 100%;
+    min-height: calc(100vh - 140px);
+}
+
+.course-wrapper {
+    display: flex;
+    gap: 32px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 36px 28px;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   BARRE LATÉRALE GAUCHE (Index des Balises HTML5)
+   ========================================================================== */
+.tags-sidebar {
+    width: 350px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #131b23 0%, #10171f 100%);
+    border: 1px solid rgba(66, 185, 131, 0.25);
+    border-radius: 16px;
+    padding: 22px;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 15px rgba(66, 185, 131, 0.05);
+    box-sizing: border-box;
+}
+
+/* Barre de défilement personnalisée */
+.tags-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.tags-sidebar::-webkit-scrollbar-track {
+    background: #0f161d;
+    border-radius: 3px;
+}
+.tags-sidebar::-webkit-scrollbar-thumb {
+    background: #2a3c4f;
+    border-radius: 3px;
+}
+.tags-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #42b983;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-icon {
+    font-size: 1.4rem;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.tag-counter {
+    background: linear-gradient(135deg, #42b983 0%, #2ecc71 100%);
+    color: #10171f;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(46, 204, 113, 0.3);
+}
+
+/* Menu déroulant principal (<select>) */
+.sidebar-dropdown-wrapper {
+    margin-bottom: 14px;
+    background: #17212b;
+    border: 1px solid #28394a;
+    border-radius: 10px;
+    padding: 10px 11px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-dropdown-wrapper:focus-within {
+    border-color: #42b983;
+    box-shadow: 0 0 16px rgba(66, 185, 131, 0.25);
+}
+
+.dropdown-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #42b983;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.custom-select-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.custom-select-container::after {
+    content: '▼';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.68rem;
+    color: #42b983;
+    pointer-events: none;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.custom-select-container:hover::after {
+    color: #00f0ff;
+    transform: translateY(-50%) scale(1.15);
+}
+
+.tag-select-dropdown {
+    width: 100%;
+    padding: 10px 36px 10px 12px;
+    background: #10171f;
+    border: 1.5px solid #2e4153;
+    border-radius: 8px;
+    color: #5ff5d0;
+    font-family: 'Consolas', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition: all 0.25s ease;
+}
+
+.tag-select-dropdown:hover {
+    border-color: #42b983;
+    background: #131c26;
+}
+
+.tag-select-dropdown:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.4);
+    background: #131c26;
+}
+
+.tag-select-dropdown optgroup {
+    background: #17222c;
+    color: #42b983;
+    font-weight: 800;
+}
+
+.tag-select-dropdown option {
+    background: #10171f;
+    color: #e4edf4;
+    font-size: 0.88rem;
+    padding: 8px;
+}
+
+/* Bouton Revenir au cours dans l'inspecteur */
+.btn-back-to-course {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(22, 34, 47, 0.85);
+    color: #00f0ff;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: all 0.25s ease;
+}
+
+.btn-back-to-course:hover {
+    background: rgba(0, 240, 255, 0.15);
+    border-color: #00f0ff;
+    transform: translateX(-3px);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+/* Champ de recherche avec icône */
+.sidebar-search {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.sidebar-search .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.sidebar-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 36px 10px 38px;
+    background: #19232d;
+    border: 1px solid #2e4153;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.88rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.sidebar-search input:focus {
+    border-color: #42b983;
+    background: #1d2a36;
+    box-shadow: 0 0 12px rgba(66, 185, 131, 0.35);
+}
+
+.sidebar-search input::placeholder {
+    color: #728495;
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #243342;
+    border: none;
+    color: #a0b2c6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.search-clear-btn:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+/* Boutons d'action : Tout Déplier / Replier */
+.sidebar-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sidebar-btn {
+    flex: 1;
+    background: #1a2530;
+    color: #a4b7c6;
+    border: 1px solid #2a3d4f;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-btn:hover {
+    background: #233444;
+    color: #42b983;
+    border-color: #42b983;
+}
+
+/* Accordéon de catégories déroulantes */
+.categories-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tag-category {
+    background: #17212b;
+    border: 1px solid #243444;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tag-category[open] {
+    border-color: rgba(66, 185, 131, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.category-summary {
+    padding: 11px 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e4edf4;
+    list-style: none;
+    background: #1c2733;
+    transition: all 0.2s ease;
+}
+
+.category-summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-summary::after {
+    content: '▾';
+    font-size: 0.95rem;
+    color: #728495;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s;
+}
+
+.tag-category[open] > .category-summary::after {
+    transform: rotate(180deg);
+    color: #42b983;
+}
+
+.category-summary:hover {
+    background: #22303f;
+    color: #42b983;
+}
+
+.cat-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cat-badge {
+    background: #10161c;
+    color: #8da2b5;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tag-grid-list {
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    background: #121920;
+    border-top: 1px solid #1f2d3a;
+}
+
+/* Pastilles de balises (Boutons interactifs) */
+.tag-chip {
+    background: #19242f;
+    color: #42b983;
+    border: 1px solid #293d50;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.2px;
+}
+
+.tag-chip:hover {
+    background: #42b983;
+    color: #0f161d;
+    border-color: #42b983;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(66, 185, 131, 0.35);
+}
+
+.tag-chip.active {
+    background: #00f0ff;
+    color: #0f161d;
+    border-color: #00f0ff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.6);
+    transform: scale(1.04);
+}
+
+.tag-chip.match-highlight {
+    border-color: #f1c40f;
+    background: #2d2a13;
+    color: #f1c40f;
+    box-shadow: 0 0 8px rgba(241, 196, 15, 0.4);
+}
+
+/* ==========================================================================
+   ZONE DE CONTENU COURS À DROITE (PC)
+   ========================================================================== */
+.course-content-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Fiche dynamique d'inspection de la balise */
+.tag-inspector-card {
+    background: linear-gradient(145deg, #151d26 0%, #111821 100%);
+    border: 1px solid #28394a;
+    border-top: 4px solid #42b983;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tag-inspector-card.pulse-highlight {
+    border-top-color: #00f0ff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(0, 240, 255, 0.3);
+}
+
+/* Conteneur principal */
+.baseline-compatibility-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0b2e13; /* Vert très sombre */
+    border: 1px solid #1e5c30; /* Bordure discrète */
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 15px 0;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Partie gauche */
+.baseline-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.baseline-logo {
+    width: 24px;
+    height: 24px;
+    color: #28a745; /* Vert fluo du logo */
+    transform: rotate(90deg); /* Oriente les losanges comme sur l'image */
+}
+
+.baseline-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.baseline-status {
+    background-color: #1b8a34; /* Vert MDN */
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.baseline-asterisk {
+    color: #a3a3a3;
+    font-size: 1.2rem;
+    margin-left: -4px;
+}
+
+/* Partie droite (Navigateurs) */
+.baseline-browsers {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Les petites boîtes semi-transparentes qui regroupent les navigateurs */
+.browser-group {
+    display: flex;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.08); /* Fond translucide */
+    padding: 6px 10px;
+    border-radius: 20px; /* Bordures très arrondies */
+}
+
+/* Le conteneur d'un logo + sa coche */
+.browser-icon-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+}
+
+/* La petite coche de validation superposée */
+.check-icon {
+    position: absolute;
+    bottom: -4px;
+    right: -8px;
+    width: 14px;
+    height: 14px;
+    color: #79c888; /* Vert pastel pour la coche */
+    background-color: #0b2e13; /* Masque le bord du logo derrière la coche */
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* Le bouton de la flèche déroulante */
+.baseline-expand-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    margin-left: 5px;
+}
+
+.baseline-expand-btn:hover {
+    color: #a3a3a3;
+}
+
+.inspector-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.tag-badge {
+    background: linear-gradient(135deg, #42b983 0%, #2ecc71 100%);
+    color: #10171f;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 2px 10px rgba(66, 185, 131, 0.3);
+}
+
+.type-badge {
+    background: #1f3a52;
+    color: #4da6ff;
+    border: 1px solid #2c5477;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.category-badge {
+    background: #222d38;
+    color: #c5d6e6;
+    border: 1px solid #334354;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.inspector-title {
+    margin: 0 0 12px 0;
+    color: #ffffff;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.inspector-description {
+    color: #c7d6e4;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin-bottom: 22px;
+}
+
+/* Boîte de code style IDE avec boutons macOS */
+.code-box {
+    background: #0c1218;
+    border: 1px solid #223243;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.code-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #16212c;
+    padding: 8px 16px;
+    border-bottom: 1px solid #223243;
+    padding-bottom: 25px !important;
+}
+
+.window-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.code-lang {
+    font-weight: 800;
+    color: #42b983;
+    font-size: 0.76rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+/* Conteneur principal des onglets */
+.tabs-container {
+    background: #0c1218;
+    border: 1px solid #223243;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 10; /* Force le bloc à passer par-dessus le header */
+    margin-top: -15px; /* Tire le bloc vers le haut pour le superposer */
+}
+
+/* En-tête (barre des boutons) */
+.tabs-header {
+    display: flex;
+    background-color: #080b0f;
+    border-bottom: 1px solid #223243;
+}
+
+/* Style des boutons d'onglets */
+.tab-button {
+    flex: 1; /* Répartit la largeur équitablement */
+    background: none;
+    border: none;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button.html:hover {
+    color: #e16219;
+}
+
+.tab-button.css:hover {
+    color: #4e0696;
+}
+
+.tab-button.js:hover {
+    color: #c1b510;
+}
+
+.tab-button.active {
+    background-color: #223243;
+}
+/* État actif du bouton */
+.tab-button.html.active {
+color: #e16219; /* Couleur principale de ton site */
+    border-bottom: 3px solid #e16219;
+}
+
+.tab-button.css.active {
+color: #4e0696; /* Couleur principale de ton site */
+    border-bottom: 3px solid #4e0696;
+}
+
+.tab-button.js.active {
+color: #c1b510; /* Couleur principale de ton site */
+    border-bottom: 3px solid #c1b510;
+}
+
+/* Contenu des onglets */
+.tab-pane {
+    display: none; /* Caché par défaut */
+    animation: fadeIn 0.4s ease;
+}
+
+/* Affichage de l'onglet actif */
+.tab-pane.active {
+    display: block;
+}
+
+/* Petite animation d'apparition douce */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-copy {
+    background: #1f2d3b;
+    border: 1px solid #33475c;
+    color: #d8e5f2;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-copy:hover {
+    background: #42b983;
+    color: #10171f;
+    border-color: #42b983;
+    box-shadow: 0 2px 8px rgba(66, 185, 131, 0.3);
+}
+
+.btn-copy.copied {
+    background: #27ae60;
+    color: #ffffff;
+    border-color: #27ae60;
+}
+
+.code-box pre {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Fira Code', 'Monaco', monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #63ffdb;
+}
+
+/* Zone d'aperçu en direct interactif */
+.live-preview-box {
+    background: #131b23;
+    border: 1px solid #233547;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a2531;
+    padding: 9px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #a4b7c8;
+    border-bottom: 1px solid #233547;
+}
+
+.preview-icon {
+    font-size: 1rem;
+}
+
+.preview-content {
+    padding: 20px;
+    background: #0f161e;
+    min-height: 40px;
+    border-radius: 0 0 10px 10px;
+}
+
+.inspector-meta {
+    font-size: 0.9rem;
+    color: #9ab0c4;
+    background: #16202a;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #243545;
+}
+
+.meta-label {
+    color: #ffffff;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.meta-value {
+    color: #f39c12;
+    background: #10171f;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    border: 1px solid #28394a;
+}
+
+/* ==========================================================================
+   PARTIE COURS STRUCTURÉE (Informative)
+   ========================================================================== */
+.course-text-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Bannière d'introduction */
+.course-header-banner {
+    background: linear-gradient(135deg, #1b354d 0%, #152737 100%);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(66, 185, 131, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.course-header-banner::before {
+    content: '</>';
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 6rem;
+    font-weight: 900;
+    font-family: monospace;
+    color: rgba(66, 185, 131, 0.08);
+    pointer-events: none;
+}
+
+.course-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #42b983 0%, #2ecc71 100%);
+    color: #10171f;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.course-header-banner h2 {
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    font-size: 1.85rem;
+    font-weight: 800;
+}
+
+.course-subtitle {
+    margin: 0;
+    color: #c7d8e6;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    max-width: 800px;
+}
+
+/* Cartes de modules de cours */
+.course-card {
+    background: #141c24;
+    border: 1px solid #253647;
+    border-left: 4px solid #42b983;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    border-color: #354c63;
+}
+
+.course-card h3 {
+    color: #42b983;
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.course-card p {
+    color: #c1d2e0;
+    line-height: 1.7;
+    font-size: 1rem;
+    margin: 0 0 14px 0;
+}
+
+.course-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Grille de 2 colonnes comparatives */
+.cards-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.info-subcard {
+    border-radius: 10px;
+    padding: 20px;
+    background: #17212b;
+    border: 1px solid #253647;
+    transition: all 0.25s ease;
+}
+
+.info-subcard.paired-card {
+    border-left: 3px solid #38ef7d;
+    background: linear-gradient(145deg, #17232d 0%, #131b23 100%);
+}
+
+.info-subcard.void-card {
+    border-left: 3px solid #f39c12;
+    background: linear-gradient(145deg, #22201b 0%, #15161a 100%);
+}
+
+.info-subcard h4 {
+    margin: 0 0 10px 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.info-subcard ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+    color: #b7c8d7;
+}
+
+.info-subcard li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.info-subcard code {
+    background: #0d1217;
+    color: #63ffdb;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.9rem;
+    border: 1px solid #233446;
+}
+
+/* Tableau comparatif sémantique */
+.semantic-table-wrapper {
+    overflow-x: auto;
+    margin-top: 18px;
+    border-radius: 10px;
+    border: 1px solid #253647;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.semantic-guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.semantic-guide-table th {
+    background: #1b2633;
+    color: #42b983;
+    padding: 13px 18px;
+    border-bottom: 2px solid #2a3c50;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.semantic-guide-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid #1c2733;
+    color: #c7d8e6;
+}
+
+.semantic-guide-table tr:last-child td {
+    border-bottom: none;
+}
+
+.semantic-guide-table tr:hover td {
+    background: #17212b;
+}
+
+.semantic-guide-table code {
+    background: #0b1015;
+    color: #42b983;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-family: 'Consolas', monospace;
+    font-weight: bold;
+    border: 1px solid rgba(66, 185, 131, 0.25);
+}
+
+.bad-practice {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-family: 'Consolas', monospace;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    text-decoration: line-through;
+}
+
+/* ==========================================================================
+   ADAPTATIONS RESPONSIVE (Tablette & Mobile)
+   ========================================================================== */
+@media (max-width: 1050px) {
+    .course-wrapper {
+        gap: 24px;
+        padding: 24px 18px;
+    }
+    .tags-sidebar {
+        width: 310px;
+    }
+}
+
+@media (max-width: 950px) {
+    .course-wrapper {
+        flex-direction: column;
+        padding: 20px 14px;
+        gap: 24px;
+    }
+
+    .tags-sidebar {
+        width: 100%;
+        position: static;
+        max-height: 480px;
+    }
+
+    .course-content-area {
+        width: 100%;
+    }
+
+    .inspector-title {
+        font-size: 1.4rem;
+    }
+
+    .course-header-banner h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 650px) {
+    .tag-inspector-card,
+    .course-card,
+    .course-header-banner {
+        padding: 18px 16px;
+    }
+
+    .code-box pre {
+        font-size: 0.85rem;
+        padding: 12px 14px;
+    }
+}
+
+/* ── Diviseur "Attributs HTML5" dans la sidebar ── */
+.sidebar-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0 14px;
+    color: #7f8c8d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.sidebar-divider::before,
+.sidebar-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #243444, transparent);
+}
+.sidebar-divider span {
+    white-space: nowrap;
+    color: #00f0ff;
+    opacity: 0.7;
+}
+
+/* Badge "attribut" dans l'inspecteur — couleur distincte */
+.attr-mode .type-badge {
+    background: linear-gradient(135deg, #1a3a4a, #0e4258);
+    color: #00f0ff;
+    border: 1px solid rgba(0,240,255,0.3);
+}
+.attr-mode .tag-badge {
+    background: linear-gradient(135deg, #0e2a3a, #0a3348);
+    color: #5ff5d0;
+    border: 1px solid rgba(95,245,208,0.25);
+}
+
+/* Ligne "Valeurs acceptées" dans l'inspecteur (cachée par défaut) */
+#inspector-values-row {
+    display: none;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   NOUVELLE FICHE INTERACTIVE RICHE (DATA.JS V2)
+   ========================================================================== */
+
+/* Badges de métadonnées rapides */
+.meta-pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.3px;
+}
+
+.pill-status {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.pill-status.deprecated {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border-color: rgba(231, 76, 60, 0.4);
+}
+
+.pill-void {
+    background: rgba(243, 156, 18, 0.15);
+    color: #f39c12;
+    border: 1px solid rgba(243, 156, 18, 0.4);
+}
+
+.pill-display {
+    background: rgba(52, 152, 219, 0.15);
+    color: #3498db;
+    border: 1px solid rgba(52, 152, 219, 0.4);
+    font-family: 'Consolas', monospace;
+}
+
+.pill-version {
+    background: rgba(155, 89, 182, 0.15);
+    color: #9b59b6;
+    border: 1px solid rgba(155, 89, 182, 0.4);
+}
+
+/* Version sous les logos navigateurs */
+.browser-version-text {
+    font-size: 0.72rem;
+    color: #a3e6c0;
+    font-weight: bold;
+    font-family: 'Consolas', monospace;
+}
+
+/* Section standard dans la fiche */
+.inspector-card-section {
+    background: #121922;
+    border: 1px solid #233547;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.card-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.section-icon {
+    font-size: 1.15rem;
+}
+
+.section-title {
+    color: #42b983;
+    letter-spacing: 0.3px;
+}
+
+/* Syntaxe & Décomposition */
+.syntax-display-box {
+    background: #090e13;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 3px solid #00f0ff;
+    margin-bottom: 12px;
+}
+
+.syntax-display-box code {
+    color: #00f0ff;
+    font-family: 'Consolas', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.structure-breakdown-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.structure-item {
+    background: #17222c;
+    border: 1px solid #2b3d4f;
+    border-radius: 6px;
+    padding: 8px 12px;
+    flex: 1 1 calc(33.333% - 10px);
+    min-width: 150px;
+}
+
+.structure-part {
+    font-family: 'Consolas', monospace;
+    color: #42b983;
+    font-weight: bold;
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+}
+
+.structure-desc {
+    font-size: 0.78rem;
+    color: #9ab0c4;
+}
+
+/* Tableau des attributs spécifiques */
+.inspector-attributes-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 6px;
+}
+
+.inspector-attributes-table th {
+    background: #19232d;
+    color: #42b983;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #28394a;
+}
+
+.inspector-attributes-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #1a2734;
+    color: #c7d6e4;
+    vertical-align: middle;
+}
+
+.inspector-attributes-table tr:hover td {
+    background: rgba(66, 185, 131, 0.05);
+}
+
+.attr-code-pill {
+    background: #090e13;
+    color: #00f0ff;
+    font-family: 'Consolas', monospace;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.attr-badge-required {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+
+.attr-badge-optional {
+    background: rgba(149, 165, 166, 0.12);
+    color: #95a5a6;
+    border: 1px solid rgba(149, 165, 166, 0.3);
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+
+.attr-type-pill {
+    font-family: 'Consolas', monospace;
+    color: #f39c12;
+    font-size: 0.78rem;
+}
+
+/* Événements JS */
+.events-badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.event-pill {
+    background: #172430;
+    color: #5ff5d0;
+    border: 1px solid #284457;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Grille de conseils : usage, a11y, perf, pièges */
+.advice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.advice-card {
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.advice-card ul {
+    margin: 8px 0 0 16px;
+    padding: 0;
+}
+
+.advice-card li {
+    margin-bottom: 6px;
+}
+
+.advice-header {
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.advice-usage {
+    background: rgba(46, 204, 113, 0.08);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    color: #d4f8e3;
+}
+.advice-usage .advice-header { color: #2ecc71; }
+
+.advice-a11y {
+    background: rgba(52, 152, 219, 0.08);
+    border: 1px solid rgba(52, 152, 219, 0.3);
+    color: #d6eaf8;
+}
+.advice-a11y .advice-header { color: #3498db; }
+
+.advice-perf {
+    background: rgba(241, 196, 15, 0.08);
+    border: 1px solid rgba(241, 196, 15, 0.3);
+    color: #fcf3cf;
+}
+.advice-perf .advice-header { color: #f1c40f; }
+
+.advice-mistakes {
+    background: rgba(231, 76, 60, 0.08);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #fadbd8;
+}
+.advice-mistakes .advice-header { color: #e74c3c; }
+
+/* Pied de fiche (balises associées & liens docs) */
+.inspector-footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #10171f;
+    border: 1px solid #233547;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 10px;
+}
+
+.footer-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.footer-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #8fa3b7;
+}
+
+.related-chips-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.related-tag-chip {
+    background: #1c2b38;
+    color: #00f0ff;
+    border: 1px solid #2d4559;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.related-tag-chip:hover {
+    background: #00f0ff;
+    color: #0b1117;
+    border-color: #00f0ff;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.reference-links-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ref-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #172430;
+    color: #5ff5d0;
+    border: 1px solid #273e50;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.ref-link-btn:hover {
+    background: #42b983;
+    color: #0e171f;
+    border-color: #42b983;
+}
