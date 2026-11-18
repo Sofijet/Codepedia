@@ -1,13 +1,3 @@
 #!/bin/sh
 git log --pretty=format:'%ad - %s' --date=short > historique_projet.txt
-
-# Regroupe l'historique et tous les fichiers de code dans un seul fichier
-echo "=== HISTORIQUE DES COMMITS ===" > code_complet_gemini.txt
-cat historique_projet.txt >> code_complet_gemini.txt
-
-git ls-files "*.html" "*.css" "*.js" | while read f; do
-  printf "\n\n=== FICHIER : %s ===\n" "$f" >> code_complet_gemini.txt
-  cat "$f" >> code_complet_gemini.txt
-done
-
 git add .
