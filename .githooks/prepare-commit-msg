@@ -1,0 +1,4 @@
+#!/bin/sh
+if [ -z "$(grep -v '^#' "$1" | tr -d '[:space:]')" ]; then
+  echo "update: sauvegarde du $(date +'%Y-%m-%d %H:%M')" > "$1"
+fi
