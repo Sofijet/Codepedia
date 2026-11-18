@@ -1,3 +1,5 @@
+2026-11-18 - Merge branch 'main' of https://github.com/Sofijet/Site-1er
+2026-11-09 - docs: mise a jour du projet
 2026-11-09 - docs: mise a jour du projet
 2026-11-09 - feat: ajout onglet JS
 2026-11-09 - feat: initialisation du projet
