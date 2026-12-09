@@ -53,7 +53,7 @@
         </nav>
     </header>
 
-    <main class="course-page-main">
+    <main class="course-page-main" data-course="html">
         <div class="course-wrapper">
             <!-- 1. Barre latérale gauche : Menu déroulant de toutes les balises HTML5 -->
             <aside class="tags-sidebar" aria-label="Index des balises HTML5">
@@ -72,7 +72,7 @@
                         <select id="quick-tag-select" class="tag-select-dropdown" aria-label="Choisir une catégorie">
                             <option value="bal" selected>Balise</option>
                             <option value="att">Attribut</option>
-                            <option value="elt">Élément html</option>
+                            <option value="ent">Entités HTML</option>
                         </select>
                     </div>
                 </div>
@@ -99,35 +99,37 @@
             <article class="course-content-area" id="course-main" >
                 <!-- Fiche interactive détaillée de la balise cliquée -->
                 <section class="tag-inspector-card" id="tag-inspector" hidden>
-                    <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                    <div class="inspector-top-bar">
+                        <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                        <button type="button" class="mode-toggle-btn" id="inspector-mode-toggle" aria-pressed="true">
+                            <span class="mode-dot expert"></span> Mode Expert
+                        </button>
+                    </div>
                     
                     <!-- 1. En-tête : Badges & Métadonnées rapides -->
                     <div class="inspector-badge-row">
                         <span class="tag-badge" id="inspector-name"></span>
                         <span class="type-badge" id="inspector-type"></span>
                         <span class="category-badge" id="inspector-cat"></span>
-                        <span class="meta-pill pill-status" id="inspector-status" style="display:none;"></span>
-                        <span class="meta-pill pill-void" id="inspector-void" style="display:none;"></span>
-                        <span class="meta-pill pill-display" id="inspector-display" style="display:none;"></span>
-                        <span class="meta-pill pill-version" id="inspector-version" style="display:none;"></span>
                     </div>
+                    <div class="inspector-status-badges" id="inspector-status-badges" style="display:none;"></div>
 
                     <h2 id="inspector-title" class="inspector-title"></h2>
                     <p id="inspector-desc" class="inspector-description"></p>
 
                     <!-- 2. Compatibilité navigateurs (Baseline) -->
-                    <div class="baseline-compatibility-box" id="inspector-compatibility-box">
+                    <div class="baseline-compatibility-box expert-only" id="inspector-compatibility-box" style="display:none;">
                         <div class="baseline-header">
                             <svg class="baseline-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M7 11l5-5 5 5"></path>
                                 <path d="M7 13l5 5 5-5"></path>
                             </svg>
-                            <span class="baseline-title">Baseline</span>
+                            <span class="baseline-title" id="compat-box-title">Baseline</span>
                             <span class="baseline-status status-available" id="inspector-baseline-status">LARGE DISPONIBILITÉ</span>
                             <span class="baseline-asterisk">*</span>
                         </div>
 
-                        <div class="baseline-browsers">
+                        <div class="baseline-browsers" id="compat-browsers-grid">
                             <div class="browser-group" title="Google Chrome">
                                 <div class="browser-icon-wrapper">
                                     <i class="devicon-chrome-plain colored"></i>
@@ -160,13 +162,40 @@
                                 <span class="browser-version-text" id="compat-safari">1.0+</span>
                             </div>
                         </div>
+                        <div class="compat-python-grid" id="compat-python-grid" style="display:none;"></div>
+                        <p class="compat-notes" id="compat-notes" style="display:none;"></p>
+                    </div>
+
+                    <!-- 2b. Codes Entités HTML (caractère, décimal, hexadécimal) -->
+                    <div class="inspector-card-section" id="inspector-entity-codes" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">🔣</span>
+                            <span class="section-title">Codes de l'entité HTML</span>
+                        </div>
+                        <div class="entity-codes-grid">
+                            <div class="entity-code-card">
+                                <span class="entity-code-label">Rendu</span>
+                                <span class="entity-char-preview" id="entity-char-val"></span>
+                                <button type="button" class="entity-copy-btn" data-copy-target="entity-char-val" title="Copier le caractère">📋</button>
+                            </div>
+                            <div class="entity-code-card">
+                                <span class="entity-code-label">Code Décimal</span>
+                                <code class="entity-code-val" id="entity-dec-val"></code>
+                                <button type="button" class="entity-copy-btn" data-copy-target="entity-dec-val" title="Copier le code décimal">📋</button>
+                            </div>
+                            <div class="entity-code-card">
+                                <span class="entity-code-label">Code Hexadécimal</span>
+                                <code class="entity-code-val" id="entity-hex-val"></code>
+                                <button type="button" class="entity-copy-btn" data-copy-target="entity-hex-val" title="Copier le code hexadécimal">📋</button>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- 3. Décomposition de la Syntaxe & Anatomie -->
                     <div class="inspector-card-section" id="inspector-syntax-card" style="display:none;">
                         <div class="card-section-header">
                             <span class="section-icon">🧩</span>
-                            <span class="section-title">Syntaxe & Anatomie de la balise</span>
+                            <span class="section-title">Syntaxe &amp; Anatomie</span>
                         </div>
                         <div class="syntax-display-box">
                             <code id="inspector-syntax-code"></code>
@@ -175,7 +204,7 @@
                     </div>
 
                     <!-- 4. Éditeur Interactif (Playground avec onglets HTML / CSS / JS) -->
-                    <div class="code-box">
+                    <div class="code-box" id="inspector-code-box">
                         <div class="code-box-header">
                             <div class="window-dots">
                                 <span class="dot dot-red"></span>
@@ -219,15 +248,9 @@
                     <div class="inspector-card-section" id="inspector-attributes-card">
                         <div class="card-section-header">
                             <span class="section-icon">⚙️</span>
-                            <span class="section-title">Attributs & Paramètres</span>
+                            <span class="section-title" id="inspector-attributes-title">Attributs &amp; Paramètres</span>
                         </div>
-                        <div id="inspector-attributes-content">
-                            <!-- Tableau généré dynamiquement si attributs détaillés, ou badge si format court -->
-                            <div class="inspector-meta" id="inspector-attributes-legacy">
-                                <span class="meta-label">Attributs :</span>
-                                <code id="inspector-attributes" class="meta-value"></code>
-                            </div>
-                        </div>
+                        <div id="inspector-attributes-content"></div>
                     </div>
 
                     <!-- 7. Événements JavaScript courants -->
@@ -239,33 +262,47 @@
                         <div class="events-badge-container" id="inspector-events-list"></div>
                     </div>
 
-                    <!-- 8. Grille de Bonnes pratiques : Usage, Accessibilité, SEO, Pièges -->
+                    <!-- 8. Grille de Bonnes pratiques : Usage, Pièges, Accessibilité, SEO -->
                     <div class="advice-grid" id="inspector-advice-grid" style="display:none;">
                         <div class="advice-card advice-usage" id="card-usage" style="display:none;">
                             <div class="advice-header">💡 Bonnes pratiques d'utilisation</div>
                             <ul id="list-usage"></ul>
                         </div>
-                        <div class="advice-card advice-a11y" id="card-a11y" style="display:none;">
-                            <div class="advice-header">♿ Accessibilité (A11y)</div>
-                            <div id="content-a11y"></div>
-                        </div>
-                        <div class="advice-card advice-perf" id="card-perf" style="display:none;">
-                            <div class="advice-header">🚀 Performance & SEO</div>
-                            <ul id="list-perf"></ul>
-                        </div>
                         <div class="advice-card advice-mistakes" id="card-mistakes" style="display:none;">
                             <div class="advice-header">⚠️ Erreurs courantes à éviter</div>
                             <ul id="list-mistakes"></ul>
+                        </div>
+                        <div class="inspector-expert-panel expert-only" id="inspector-expert-panel">
+                            <div class="advice-card advice-a11y expert-only" id="card-a11y" style="display:none;">
+                                <div class="advice-header">♿ Accessibilité (A11y)</div>
+                                <div id="content-a11y"></div>
+                            </div>
+                            <div class="advice-card advice-perf expert-only" id="card-perf" style="display:none;">
+                                <div class="advice-header">🚀 Performance &amp; SEO</div>
+                                <ul id="list-perf"></ul>
+                            </div>
+                            <div class="advice-card advice-a11y expert-only" id="card-permitted" style="display:none;">
+                                <div class="advice-header">📦 Contenu autorisé</div>
+                                <div id="content-permitted"></div>
+                            </div>
+                            <div class="advice-card advice-usage expert-only" id="card-best-practices" style="display:none;">
+                                <div class="advice-header">✨ Bonnes pratiques PEP8 &amp; Typage</div>
+                                <div id="content-best-practices"></div>
+                            </div>
+                            <div class="advice-card advice-mistakes expert-only" id="card-exceptions" style="display:none;">
+                                <div class="advice-header">🚨 Exceptions courantes</div>
+                                <ul id="list-exceptions"></ul>
+                            </div>
                         </div>
                     </div>
 
                     <!-- 9. Pied de fiche : Balises associées & Références officielles -->
                     <div class="inspector-footer-bar" id="inspector-footer-bar" style="display:none;">
                         <div class="footer-block" id="block-related" style="display:none;">
-                            <span class="footer-label">🔗 Balises associées :</span>
+                            <span class="footer-label">🔗 Voir aussi :</span>
                             <div class="related-chips-list" id="list-related-tags"></div>
                         </div>
-                        <div class="footer-block" id="block-references" style="display:none;">
+                        <div class="footer-block expert-only" id="block-references" style="display:none;">
                             <span class="footer-label">📚 Documentation officielle :</span>
                             <div class="reference-links-list" id="list-references"></div>
                         </div>
@@ -413,6 +450,7 @@
 
     <!-- Scripts nécessaires : data.js d'abord, puis html-course.js, puis main.js -->
     <script src="../js/data.js"></script>
+    <script src="../js/course-engine.js"></script>
     <script src="../js/html-course.js"></script>
     <script src="../js/main.js"></script>
 </body>

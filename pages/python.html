@@ -53,7 +53,7 @@
         </nav>
     </header>
 
-    <main class="course-page-main">
+    <main class="course-page-main" data-course="python">
         <div class="course-wrapper">
             <!-- 1. Barre latérale gauche : Menu déroulant du lexique Python -->
             <aside class="tags-sidebar" aria-label="Index des éléments Python">
@@ -100,21 +100,47 @@
             <article class="course-content-area" id="course-main" >
                 <!-- Fiche interactive détaillée de l'élément cliqué -->
                 <section class="tag-inspector-card" id="tag-inspector" hidden>
-                    <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                    <div class="inspector-top-bar">
+                        <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                        <button type="button" class="mode-toggle-btn" id="inspector-mode-toggle" aria-pressed="true">
+                            <span class="mode-dot expert"></span> Mode Expert
+                        </button>
+                    </div>
+
                     <div class="inspector-badge-row">
                         <span class="tag-badge" id="inspector-name">print()</span>
                         <span class="type-badge" id="inspector-type">Fonction native</span>
                         <span class="category-badge" id="inspector-cat">Entrée / Sortie</span>
                     </div>
+                    <div class="inspector-status-badges" id="inspector-status-badges" style="display:none;"></div>
 
                     <h2 id="inspector-title" class="inspector-title">La fonction print()</h2>
-                    
-                    <p id="inspector-desc" class="inspector-description">
-                        Évalue chaque expression donnée et affiche le résultat dans la console standard. C'est l'outil de base pour interagir avec l'utilisateur ou déboguer son code.
-                    </p>
+                    <p id="inspector-desc" class="inspector-description"></p>
 
-                    <!-- Bloc de code avec barre d'en-tête style IDE -->
-                    <div class="code-box">
+                    <!-- Compatibilité Python -->
+                    <div class="baseline-compatibility-box expert-only" id="inspector-compatibility-box" style="display:none;">
+                        <div class="baseline-header">
+                            <span class="baseline-title" id="compat-box-title">Compatibilité Python</span>
+                            <span class="baseline-status status-available" id="inspector-baseline-status">PYTHON 3</span>
+                        </div>
+                        <div class="compat-python-grid" id="compat-python-grid"></div>
+                        <p class="compat-notes" id="compat-notes" style="display:none;"></p>
+                    </div>
+
+                    <!-- Syntaxe & Anatomie -->
+                    <div class="inspector-card-section" id="inspector-syntax-card" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">🧩</span>
+                            <span class="section-title">Syntaxe &amp; Anatomie</span>
+                        </div>
+                        <div class="syntax-display-box">
+                            <code id="inspector-syntax-code"></code>
+                        </div>
+                        <div class="structure-breakdown-row" id="inspector-structure-list"></div>
+                    </div>
+
+                    <!-- Bloc de code -->
+                    <div class="code-box" id="inspector-code-box">
                         <div class="code-box-header">
                             <div class="window-dots">
                                 <span class="dot dot-red"></span>
@@ -124,27 +150,63 @@
                             <span class="code-lang">PYTHON EXEMPLE</span>
                             <button type="button" class="btn-copy" id="btn-copy-code" title="Copier le code">📋 Copier</button>
                         </div>
-                        <pre><code id="inspector-example">nom = "Alice"
-age = 25
-
-# Utilisation d'une f-string pour formater facilement le texte
-print(f"Bonjour, je m'appelle {nom} et j'ai {age} ans.")</code></pre>
+                        <pre><code id="inspector-example"></code></pre>
                     </div>
 
-                    <!-- Rendu visuel en direct interactif -->
+                    <!-- Aperçu console -->
                     <div class="live-preview-box" id="inspector-preview-wrapper">
                         <div class="preview-header">
                             <span class="preview-icon">💻</span>
                             <span class="preview-title">Aperçu de la console</span>
                         </div>
-                        <div class="preview-content" id="inspector-preview-content" style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; font-family: monospace; border-radius: 4px;">
-                            Bonjour, je m'appelle Alice et j'ai 25 ans.
+                        <div class="preview-content" id="inspector-preview-content" style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; font-family: monospace; border-radius: 4px;"></div>
+                    </div>
+
+                    <!-- Paramètres -->
+                    <div class="inspector-card-section" id="inspector-attributes-card" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">⚙️</span>
+                            <span class="section-title" id="inspector-attributes-title">Paramètres &amp; Arguments</span>
+                        </div>
+                        <div id="inspector-attributes-content"></div>
+                    </div>
+
+                    <!-- Grille de Bonnes pratiques -->
+                    <div class="advice-grid" id="inspector-advice-grid" style="display:none;">
+                        <div class="advice-card advice-usage" id="card-usage" style="display:none;">
+                            <div class="advice-header">💡 Bonnes pratiques d'utilisation</div>
+                            <ul id="list-usage"></ul>
+                        </div>
+                        <div class="advice-card advice-mistakes" id="card-mistakes" style="display:none;">
+                            <div class="advice-header">⚠️ Erreurs courantes à éviter</div>
+                            <ul id="list-mistakes"></ul>
+                        </div>
+                        <div class="inspector-expert-panel expert-only" id="inspector-expert-panel">
+                            <div class="advice-card advice-usage expert-only" id="card-best-practices" style="display:none;">
+                                <div class="advice-header">✨ Bonnes pratiques PEP8 &amp; Typage</div>
+                                <div id="content-best-practices"></div>
+                            </div>
+                            <div class="advice-card advice-perf expert-only" id="card-perf" style="display:none;">
+                                <div class="advice-header">🚀 Performance &amp; Complexité</div>
+                                <ul id="list-perf"></ul>
+                            </div>
+                            <div class="advice-card advice-mistakes expert-only" id="card-exceptions" style="display:none;">
+                                <div class="advice-header">🚨 Exceptions courantes</div>
+                                <ul id="list-exceptions"></ul>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="inspector-meta">
-                        <span class="meta-label">Paramètres optionnels utiles :</span>
-                        <code id="inspector-attributes" class="meta-value">sep=' ' (séparateur), end='\n' (fin de ligne)</code>
+                    <!-- Pied de fiche -->
+                    <div class="inspector-footer-bar" id="inspector-footer-bar" style="display:none;">
+                        <div class="footer-block" id="block-related" style="display:none;">
+                            <span class="footer-label">🔗 Voir aussi :</span>
+                            <div class="related-chips-list" id="list-related-tags"></div>
+                        </div>
+                        <div class="footer-block expert-only" id="block-references" style="display:none;">
+                            <span class="footer-label">📚 Documentation officielle :</span>
+                            <div class="reference-links-list" id="list-references"></div>
+                        </div>
                     </div>
                 </section>
 
@@ -264,7 +326,8 @@ print(message)</code></pre>
 
     <!-- Scripts nécessaires : data.js d'abord, puis python-course.js, puis main.js -->
     <script src="../js/data.js"></script>
-    <script src="../js/python-course.js"></script> <!-- Script dédié à la page Python -->
+    <script src="../js/course-engine.js"></script>
+    <script src="../js/python-course.js"></script>
     <script src="../js/main.js"></script>
 </body>
 </html>

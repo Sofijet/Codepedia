@@ -53,7 +53,7 @@
         </nav>
     </header>
 
-    <main class="course-page-main">
+    <main class="course-page-main" data-course="css">
         <div class="course-wrapper">
             <!-- 1. Barre latérale gauche : Menu déroulant de toutes les propriétés CSS3 -->
             <aside class="tags-sidebar" aria-label="Index des propriétés CSS3">
@@ -99,21 +99,81 @@
             <article class="course-content-area" id="course-main" >
                 <!-- Fiche interactive détaillée de l'élément cliqué -->
                 <section class="tag-inspector-card" id="tag-inspector" hidden>
-                    <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                    <div class="inspector-top-bar">
+                        <button type="button" class="btn-back-to-course" id="btn-back-course">← Revenir au cours introductif</button>
+                        <button type="button" class="mode-toggle-btn" id="inspector-mode-toggle" aria-pressed="true">
+                            <span class="mode-dot expert"></span> Mode Expert
+                        </button>
+                    </div>
+
                     <div class="inspector-badge-row">
                         <span class="tag-badge" id="inspector-name">display</span>
                         <span class="type-badge" id="inspector-type">Mise en page</span>
                         <span class="category-badge" id="inspector-cat">Modèle de boîte</span>
                     </div>
+                    <div class="inspector-status-badges" id="inspector-status-badges" style="display:none;"></div>
 
                     <h2 id="inspector-title" class="inspector-title">La propriété display</h2>
-                    
-                    <p id="inspector-desc" class="inspector-description">
-                        Définit le type d'affichage (modèle de rendu) utilisé pour un élément, modifiant son comportement dans le flux normal de la page.
-                    </p>
+                    <p id="inspector-desc" class="inspector-description"></p>
 
-                    <!-- Bloc de code avec barre d'en-tête style IDE -->
-                    <div class="code-box">
+                    <!-- Compatibilité navigateurs (Baseline) -->
+                    <div class="baseline-compatibility-box expert-only" id="inspector-compatibility-box" style="display:none;">
+                        <div class="baseline-header">
+                            <svg class="baseline-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 11l5-5 5 5"></path>
+                                <path d="M7 13l5 5 5-5"></path>
+                            </svg>
+                            <span class="baseline-title" id="compat-box-title">Baseline</span>
+                            <span class="baseline-status status-available" id="inspector-baseline-status">LARGE DISPONIBILITÉ</span>
+                            <span class="baseline-asterisk">*</span>
+                        </div>
+                        <div class="baseline-browsers" id="compat-browsers-grid">
+                            <div class="browser-group" title="Google Chrome">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-chrome-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-chrome">—</span>
+                            </div>
+                            <div class="browser-group" title="Microsoft Edge">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-edge-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-edge">—</span>
+                            </div>
+                            <div class="browser-group" title="Mozilla Firefox">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-firefox-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-firefox">—</span>
+                            </div>
+                            <div class="browser-group" title="Apple Safari">
+                                <div class="browser-icon-wrapper">
+                                    <i class="devicon-safari-plain colored"></i>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <span class="browser-version-text" id="compat-safari">—</span>
+                            </div>
+                        </div>
+                        <p class="compat-notes" id="compat-notes" style="display:none;"></p>
+                    </div>
+
+                    <!-- Syntaxe & Anatomie -->
+                    <div class="inspector-card-section" id="inspector-syntax-card" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">🧩</span>
+                            <span class="section-title">Syntaxe &amp; Anatomie</span>
+                        </div>
+                        <div class="syntax-display-box">
+                            <code id="inspector-syntax-code"></code>
+                        </div>
+                        <div class="structure-breakdown-row" id="inspector-structure-list"></div>
+                    </div>
+
+                    <!-- Éditeur Interactif -->
+                    <div class="code-box" id="inspector-code-box">
                         <div class="code-box-header">
                             <div class="window-dots">
                                 <span class="dot dot-red"></span>
@@ -123,11 +183,24 @@
                             <span class="code-lang">CSS3 EXEMPLE</span>
                             <button type="button" class="btn-copy" id="btn-copy-code" title="Copier le code">📋 Copier</button>
                         </div>
-                        <pre><code id="inspector-example">.container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}</code></pre>
+                        <div class="tabs-container">
+                            <div class="tabs-header">
+                                <button class="tab-button css active" data-target="tab-css">CSS</button>
+                                <button class="tab-button html" data-target="tab-html">HTML</button>
+                                <button class="tab-button js" data-target="tab-js">JavaScript</button>
+                            </div>
+                            <div class="tabs-content">
+                                <div id="tab-css" class="tab-pane active">
+                                    <pre><code id="inspector-example-css"></code></pre>
+                                </div>
+                                <div id="tab-html" class="tab-pane">
+                                    <pre><code id="inspector-example"></code></pre>
+                                </div>
+                                <div id="tab-js" class="tab-pane">
+                                    <pre><code id="inspector-example-js"></code></pre>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Rendu visuel en direct interactif -->
@@ -136,14 +209,50 @@
                             <span class="preview-icon">👁️</span>
                             <span class="preview-title">Aperçu du rendu visuel</span>
                         </div>
-                        <div class="preview-content" id="inspector-preview-content">
-                            <!-- Généré dynamiquement selon la propriété sélectionnée -->
+                        <div class="preview-content" id="inspector-preview-content"></div>
+                    </div>
+
+                    <!-- Valeurs & Portée -->
+                    <div class="inspector-card-section" id="inspector-attributes-card" style="display:none;">
+                        <div class="card-section-header">
+                            <span class="section-icon">⚙️</span>
+                            <span class="section-title" id="inspector-attributes-title">Valeurs possibles</span>
+                        </div>
+                        <div id="inspector-attributes-content"></div>
+                    </div>
+
+                    <!-- Grille de Bonnes pratiques -->
+                    <div class="advice-grid" id="inspector-advice-grid" style="display:none;">
+                        <div class="advice-card advice-usage" id="card-usage" style="display:none;">
+                            <div class="advice-header">💡 Bonnes pratiques d'utilisation</div>
+                            <ul id="list-usage"></ul>
+                        </div>
+                        <div class="advice-card advice-mistakes" id="card-mistakes" style="display:none;">
+                            <div class="advice-header">⚠️ Erreurs courantes à éviter</div>
+                            <ul id="list-mistakes"></ul>
+                        </div>
+                        <div class="inspector-expert-panel expert-only" id="inspector-expert-panel">
+                            <div class="advice-card advice-a11y expert-only" id="card-a11y" style="display:none;">
+                                <div class="advice-header">♿ Accessibilité (A11y)</div>
+                                <div id="content-a11y"></div>
+                            </div>
+                            <div class="advice-card advice-perf expert-only" id="card-perf" style="display:none;">
+                                <div class="advice-header">🚀 Performance &amp; SEO</div>
+                                <ul id="list-perf"></ul>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="inspector-meta">
-                        <span class="meta-label">Valeurs fréquentes :</span>
-                        <code id="inspector-attributes" class="meta-value">block, inline, flex, grid, none</code>
+                    <!-- Pied de fiche -->
+                    <div class="inspector-footer-bar" id="inspector-footer-bar" style="display:none;">
+                        <div class="footer-block" id="block-related" style="display:none;">
+                            <span class="footer-label">🔗 Voir aussi :</span>
+                            <div class="related-chips-list" id="list-related-tags"></div>
+                        </div>
+                        <div class="footer-block expert-only" id="block-references" style="display:none;">
+                            <span class="footer-label">📚 Documentation officielle :</span>
+                            <div class="reference-links-list" id="list-references"></div>
+                        </div>
                     </div>
                 </section>
 
@@ -262,7 +371,8 @@ h1 {
 
     <!-- Scripts nécessaires : data.js d'abord, puis css-course.js, puis main.js -->
     <script src="../js/data.js"></script>
-    <script src="../js/css-course.js"></script> <!-- Attention: renommer ou créer ce fichier -->
+    <script src="../js/course-engine.js"></script>
+    <script src="../js/css-course.js"></script>
     <script src="../js/main.js"></script>
 </body>
 </html>
